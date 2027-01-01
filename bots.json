@@ -1,0 +1,102 @@
+{
+  "compiled": "2027-01-01",
+  "note": "Every token and every purpose sentence below was read from the operator's own documentation on the date in `compiled`. The `source` field is the page it was read from; open it and check. Operators add and rename agents, so re-read the sources before trusting an old copy of this file.",
+  "bots": [
+    {
+      "token": "GPTBot",
+      "operator": "OpenAI",
+      "kind": "training",
+      "purpose": "Crawls the web for content that may be used to train OpenAI's models.",
+      "blocking_costs": "Signals that crawled content should not be used for training. Does not remove you from ChatGPT search results, which are controlled separately by OAI-SearchBot.",
+      "source": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "token": "OAI-SearchBot",
+      "operator": "OpenAI",
+      "kind": "search",
+      "purpose": "Crawls so that your pages can appear and be linked in ChatGPT's search results.",
+      "blocking_costs": "Your pages stop appearing in ChatGPT search results. OpenAI's own documentation gives allowing this while disallowing GPTBot as the example of appearing in search without being trained on.",
+      "source": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "token": "ChatGPT-User",
+      "operator": "OpenAI",
+      "kind": "user",
+      "purpose": "Fetches a page because a person asked ChatGPT about it. OpenAI states it is not used for crawling the web in an automatic fashion.",
+      "blocking_costs": "A person who asks ChatGPT about one of your pages may get nothing back from it.",
+      "source": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "token": "OAI-AdsBot",
+      "operator": "OpenAI",
+      "kind": "ads",
+      "purpose": "Visits the landing page of an advertisement submitted to ChatGPT, to check it against OpenAI's advertising policies.",
+      "blocking_costs": "An advert of yours pointing at this site may not be verifiable.",
+      "source": "https://platform.openai.com/docs/bots"
+    },
+    {
+      "token": "ClaudeBot",
+      "operator": "Anthropic",
+      "kind": "training",
+      "purpose": "Collects web content that could potentially contribute to training Anthropic's models.",
+      "blocking_costs": "Signals that the site's future materials should be excluded from Anthropic's AI model training datasets.",
+      "source": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Claude-SearchBot",
+      "operator": "Anthropic",
+      "kind": "search",
+      "purpose": "Navigates the web to improve search result quality for users.",
+      "blocking_costs": "Anthropic's own wording: prevents indexing your content for search optimization, \"which may reduce your site's visibility and accuracy in user search results\".",
+      "source": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "Claude-User",
+      "operator": "Anthropic",
+      "kind": "user",
+      "purpose": "Accesses a website because an individual asked Claude a question.",
+      "blocking_costs": "Anthropic's own wording: prevents retrieving your content in response to a user query, \"which may reduce your site's visibility for user-directed web search\".",
+      "source": "https://support.anthropic.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler"
+    },
+    {
+      "token": "PerplexityBot",
+      "operator": "Perplexity",
+      "kind": "search",
+      "purpose": "Surfaces and links websites in Perplexity search results. Perplexity states it is not used to crawl content for AI foundation models.",
+      "blocking_costs": "Your site stops appearing in Perplexity search results. Perplexity recommends allowing it for that reason.",
+      "source": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "token": "Perplexity-User",
+      "operator": "Perplexity",
+      "kind": "user",
+      "purpose": "Visits a page because a user asked Perplexity a question, so the answer can cite and link it.",
+      "blocking_costs": "A Perplexity user asking about your page may get no answer from it and no link to it.",
+      "source": "https://docs.perplexity.ai/guides/bots"
+    },
+    {
+      "token": "Google-Extended",
+      "operator": "Google",
+      "kind": "training",
+      "purpose": "A robots.txt token, not a crawler: it controls whether content already crawled may be used by Google's generative AI models.",
+      "blocking_costs": "Does NOT affect whether you appear in Google Search, and does not stop Googlebot. Blocking it to get out of Google Search is a common mistake that achieves nothing for Search.",
+      "source": "https://developers.google.com/crawling/docs/google-extended"
+    },
+    {
+      "token": "Google-CloudVertexBot",
+      "operator": "Google",
+      "kind": "training",
+      "purpose": "Fetches pages on a Vertex AI customer's instruction when they build an agent over site content.",
+      "blocking_costs": "A Vertex AI customer (possibly you) cannot ingest this site.",
+      "source": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers"
+    },
+    {
+      "token": "CCBot",
+      "operator": "Common Crawl",
+      "kind": "dataset",
+      "purpose": "Builds the Common Crawl public web archive, which many AI training datasets are derived from.",
+      "blocking_costs": "Your pages stop entering the Common Crawl archive, and so stop entering datasets built from it. It does not remove pages already archived.",
+      "source": "https://commoncrawl.org/ccbot"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "aibots",
+  "version": "0.1.0",
+  "description": "Which AI agents your robots.txt actually allows, agent by agent — GPTBot, OAI-SearchBot, ClaudeBot, Claude-User, PerplexityBot, Google-Extended and the rest, each with the operator's own description of what blocking it costs you",
+  "bin": {
+    "aibots": "cli.js"
+  },
+  "main": "lib/robots.js",
+  "files": [
+    "cli.js",
+    "lib/",
+    "bots.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/run.js"
+  },
+  "keywords": [
+    "robots.txt",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "google-extended",
+    "ai-crawler",
+    "llms-txt",
+    "seo",
+    "crawler",
+    "user-agent"
+  ],
+  "license": "MIT",
+  "author": "Reference Source (automated; https://referencesource.org)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/joelp22-maker/aibots.git"
+  },
+  "homepage": "https://github.com/joelp22-maker/aibots#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
