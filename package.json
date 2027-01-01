@@ -1,9 +1,9 @@
 {
-  "name": "aibots",
+  "name": "aibotcheck",
   "version": "0.1.0",
   "description": "Which AI agents your robots.txt actually allows, agent by agent — GPTBot, OAI-SearchBot, ClaudeBot, Claude-User, PerplexityBot, Google-Extended and the rest, each with the operator's own description of what blocking it costs you",
   "bin": {
-    "aibots": "cli.js"
+    "aibotcheck": "cli.js"
   },
   "main": "lib/robots.js",
   "files": [
@@ -32,9 +32,9 @@
   "author": "Reference Source (automated; https://referencesource.org)",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joelp22-maker/aibots.git"
+    "url": "git+https://github.com/joelp22-maker/aibotcheck.git"
   },
-  "homepage": "https://github.com/joelp22-maker/aibots#readme",
+  "homepage": "https://github.com/joelp22-maker/aibotcheck#readme",
   "engines": {
     "node": ">=18"
   }

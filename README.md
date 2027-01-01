@@ -1,4 +1,4 @@
-# aibots
+# aibotcheck
 
 Your `robots.txt` has one line in it about AI, and you are fairly sure what it
 does. It probably does not do that.
@@ -12,12 +12,12 @@ what you wanted — out of ChatGPT's search results while still being trained on
 or blocking `Google-Extended` in the belief it takes you out of Google Search,
 which it does not.
 
-`aibots` reads a `robots.txt` and says, agent by agent, whether it is allowed
+`aibotcheck` reads a `robots.txt` and says, agent by agent, whether it is allowed
 here, which rule decided it, and what the operator itself says blocking that
 agent costs you.
 
 ```console
-$ npx aibots theverge.com
+$ npx aibotcheck theverge.com
 
 robots.txt  https://theverge.com/robots.txt  (HTTP 200, 2913 bytes)
 decided for path  /
@@ -45,12 +45,12 @@ you named.
 ## Use
 
 ```
-npx aibots example.com            read https://example.com/robots.txt
-npx aibots --file robots.txt      read a local file, before you deploy it
-npx aibots --path /blog/          decide for one path instead of /
-npx aibots --bots                 every agent checked, with the operator's own docs
-npx aibots --json                 machine-readable
-npx aibots --strict               exit 1 if a search or user agent is blocked
+npx aibotcheck example.com            read https://example.com/robots.txt
+npx aibotcheck --file robots.txt      read a local file, before you deploy it
+npx aibotcheck --path /blog/          decide for one path instead of /
+npx aibotcheck --bots                 every agent checked, with the operator's own docs
+npx aibotcheck --json                 machine-readable
+npx aibotcheck --strict               exit 1 if a search or user agent is blocked
 ```
 
 `--file` is the one to reach for in a pull request that edits `robots.txt`, and
@@ -65,7 +65,7 @@ Twelve agents from five operators: OpenAI (`GPTBot`, `OAI-SearchBot`,
 (`Google-Extended`, `Google-CloudVertexBot`) and Common Crawl (`CCBot`).
 
 Every token, every purpose sentence and every "what blocking it costs you" line
-was read from that operator's own documentation, and `npx aibots --bots` prints
+was read from that operator's own documentation, and `npx aibotcheck --bots` prints
 the page each came from so you can check it. The list was compiled on
 **2027-01-01**. Operators add and rename agents often; if you are reading this
 much later, re-read the sources.

@@ -16,15 +16,15 @@ const KINDS = [
 ];
 
 function usage() {
-  console.log(`aibots ${VERSION} — which AI agents your robots.txt actually allows
+  console.log(`aibotcheck ${VERSION} — which AI agents your robots.txt actually allows
 
-  npx aibots example.com            read https://example.com/robots.txt
-  npx aibots https://example.com/   same thing
-  npx aibots --file robots.txt      read a local file (before you deploy it)
-  npx aibots --bots                 the agents checked, with the operator's own docs
-  npx aibots --path /blog/          decide for one path instead of /
-  npx aibots --json                 machine-readable
-  npx aibots --strict               exit 1 if a search or user agent is blocked
+  npx aibotcheck example.com            read https://example.com/robots.txt
+  npx aibotcheck https://example.com/   same thing
+  npx aibotcheck --file robots.txt      read a local file (before you deploy it)
+  npx aibotcheck --bots                 the agents checked, with the operator's own docs
+  npx aibotcheck --path /blog/          decide for one path instead of /
+  npx aibotcheck --json                 machine-readable
+  npx aibotcheck --strict               exit 1 if a search or user agent is blocked
 
 Every token and purpose comes from the operator's own documentation; each line of
 --bots names the page it was read from. Compiled ${DATA.compiled}. No network call
@@ -43,7 +43,7 @@ async function readRobots(target, file) {
   u.hash = '';
   const res = await fetch(u.toString(), {
     redirect: 'follow',
-    headers: { 'user-agent': `aibots/${VERSION} (+https://github.com/joelp22-maker/aibots)` },
+    headers: { 'user-agent': `aibotcheck/${VERSION} (+https://github.com/joelp22-maker/aibotcheck)` },
   });
   const text = res.ok ? await res.text() : '';
   return { text, from: u.toString(), status: res.status };
@@ -145,7 +145,7 @@ async function main() {
     const blocked = rows.filter((r) => !r.allowed).length;
     console.log(`  ${blocked} of ${rows.length} known AI agents are blocked here.\n`);
     for (const w of warn) console.log(`  ! ${w}\n`);
-    console.log(`  Tokens and purposes read from each operator's own docs on ${DATA.compiled}: npx aibots --bots\n`);
+    console.log(`  Tokens and purposes read from each operator's own docs on ${DATA.compiled}: npx aibotcheck --bots\n`);
   }
   if (strict && rows.some((r) => !r.allowed && (r.kind === 'search' || r.kind === 'user'))) return 1;
   return 0;
